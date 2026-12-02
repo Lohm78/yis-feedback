@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback träning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5f7fb;--ink:#0f1b33;--mute:#51607a;--line:#c9d3e4;--blue:#1b59a5;--on:#fff;--red:#e51f29;--field:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1322;--ink:#e9eefa;--mute:#9eacc6;--line:#27374f;--blue:#5b94e6;--on:#07101f;--red:#ff4d55;--field:#13203a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1322;--ink:#e9eefa;--mute:#9eacc6;--line:#27374f;--blue:#5b94e6;--on:#07101f;--red:#ff4d55;--field:#13203a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.logo{display:block;height:6.5rem;width:auto;margin:0 0 1rem}
+h1{font-size:2.9rem;padding-bottom:1rem;border-bottom:3px solid var(--red)}
+.sub{color:var(--mute);margin:.9rem 0 0}
+fieldset{border:0;border-top:2px solid var(--line);margin:1.6rem 0 0;padding:1.1rem 0 0;min-width:0}
+legend{padding:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.65rem;line-height:1.1}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-top:.5rem}
+.opts{display:grid;gap:.5rem;margin-top:.8rem}
+.opts label{position:relative;display:block}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:3.4rem;padding:.4rem .3rem;text-align:center;background:var(--field);border:2px solid var(--line);border-radius:.6rem;font-weight:600;transition:background .12s,border-color .12s}
+.opts small{font-size:.78rem;font-weight:500;color:var(--mute)}
+.opts em{font-style:normal;font-size:1.5rem;line-height:1}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.opts input:checked+span small{color:var(--on)}
+.opts input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.c10{grid-template-columns:repeat(5,1fr)} .c10 span{font-size:1.35rem;min-height:3.6rem}
+.c5{grid-template-columns:repeat(5,1fr)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(2,1fr)}
+label.f{display:block;margin-top:.9rem;font-weight:600}
+input[type=text],textarea{width:100%;margin-top:.35rem;padding:.7rem .8rem;font:inherit;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:.6rem}
+textarea{min-height:5rem;resize:vertical}
+input[type=text]:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:.6rem;padding:.9rem 1.2rem;border:2px solid var(--blue)}
+.go{width:100%;margin-top:1.6rem;font-size:1.15rem;background:var(--blue);color:var(--on)}
+.alt{background:transparent;color:var(--ink);border-color:var(--line);margin-top:.7rem;width:100%}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.err{color:#b3261e;font-weight:600;margin:.8rem 0 0;min-height:1.4em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff8a80}}
+:root[data-theme="dark"] .err{color:#ff8a80}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--field);border:2px solid var(--line);border-left:6px solid var(--red);border-radius:.6rem;padding:.9rem 1rem;margin:1.2rem 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" alt="Klubbmärke, 1947" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAADwCAMAAACwn5/oAAAAYFBMVEUAAADkHCj6+foaWaTyoaXrXmaWstRtlcb8+AyzyODueoEyZ5JKeLWlq1/mOkMAAP51dXVYhbzr5F1JdYwie3tvjHeeTXClL1AUYKhjhYaOnmkMK7mTZ4/zvcF+fhNQeooo5bDIAAAAIHRSTlMA/v38/v79/Qv8/qf9H/4BAv0UlgNc/f0DX0sD/v4CbZV5+KQAAA+ASURBVHjazV0Jd6ssEEUF1LgkZk/TNP//Xz5RWWVXk8c53/faJrG3s9wZhgEAWGX8nfv/Fc3PKavBT1P03zwb8P+M875H96gyNipA4J3/E3jFHYDmRHDVOSYjz8k3lwLs/wsp/u1HeHmZCoNgvPwvGn70ssOpOnCv6eN/YH6g6G2vTHWjh/gA+8OXER575aamkWVvAA5fld+PSXzj6LJT8W18HA1EbUIG2knO0nwRXyPgQ4kwEBQQFvvv4DsQ+2PSS5SBOMLTdyi7AAW3P5TMBxVi3fvyN+S3P1bMf3X4uBCz7Dt8+GYK1uNjCHHvyvfPG2DjxMcQdn3U+/uCAWKDf8wREiVvyDZFMUASxx6csm4SYGIbo6eUWVVoIsoaHH48PPcjje2fz/vhr2maw/1JEoTaB1+ScDMEz3vTHI/N4XynzwT3c7MEZdHcRwkOQ3ih4fJDDoAtRVgpWqGP3INjdKAgD7qAakiVq6oC78sPyevfFU8QYOIakxmW/SPeDUH1A/pH0mc+jgTlPSKhKHo9Hi9CGi+OPPXGxwkbA/3DTkTL91BNN1Ma32fxYrYypPTCDxKfwd9eKh/vfzBMDx49vFAeInlobsukvPFRMzSNMh8hhqj5Tmg4T9NV8DkRDrl3n5WFRJuLBzyY+A/nw3IyxzoHhFnseuILJSEDeQjxHSA/BR8chviDMHhyDvvSPHDgId+0rBHx0Tye2RNSfhAy2lb5LOKwiQy9Zlh7kIEFgkriRUty74NP/MgivGDRaCFNenwSiII6sAc+om9xoH5Q3dFXvCwC0pTCIxG9ZN74oNYfkeqz0JuH+hmgQ4TFvqB5VDR1wNkr3jSUO8mw6V049/6zETTxNwxmpNeU2IKnI8a9p6kkiiNg2CovtEFM3mfeewfHVNmiOAtlq3olYc8BfUi2Ms2+mADC2CAmO1BouM4zV+W4mCaTu9gwi8TfF8LzcCSah7PcAuIeregYBTM9HL3k4ggjMQATjQjDHzLW7DJ3wRTEPlu0QhgeKpEfQGqDYVmCnqiTOIB311QkAqDqJxGPmCzZBZDxIIx5OktvY3KhyYsdKSGPJMkCEUY8gPHg0Q7wAH6mWIwWiDDi8zRbcIU6ks1kYUHUEJOj8BETfLpmxCdaeG6XiDA0p6bTksZVR2x6HXcxWkJLBMir2YU75y/42sIrOuAFSb/ls6YfdyFWXp0JkCKK1DDPerEzG5ys8CHVPXYRIvTTcD+xEifvOHMlg6xwfJIQbgJwPlvA3ivgxbM4CWuYaAOA6GWoHvmVMXtDuGR+RfwogLq51tBB8AypX9JlELg6QAleSfFVDQhbFP2ZAKKVAUrOXtaTKRECDKwBV8ERD3o4VgvV1pCcJglBCyYFq9DAZE2ASK37ZhPnkrlISI36r/eSMjTcOSOJDh41da8gp0msfTXcQmgqMeido2bLJPWk4yZgubHp5055EMm41wCQanxs+CZawniGVmicAPXaVXTsTzP7UA0TFUO026Fx7BD51qDdUl0Kqz2LHvJqer5iEXgnt/rMRuo3I5arrGXUxMLpu7l5aTKo9aKKmpc4mRnrlzszlq165grMh5drGMpxzQaw9G4A4hreba5dWcfF/m8bH/ZI+nBmG6yCftiEpd3atcOj2XFWeWVc4SwdQy0mPz58RsO+xqfq2G+5czFLtyHalXR88shal7O0Na65/Hh7lkZBxifrGHtUFhaytEQteeY/SsrV7pxriYbDjS+Cq+M1vPOKa0u5ms6WXptTSxRX32NZuo3XbhBXx7J0DLXo/fixBUtHUotWx/Yus3vxCNewyfjqWB1by6unRRUPbnxD41weo2N7Xh3M0npqyWPUndJ4fLaW+INqWnrjy6Wyn/fAU8nBytVBHQtIq90umg+Zjg/r1LT0xofVlrZgHZu5mtT3vTWMtKWgSbtlGa9jix9zlo6lFsy/78IB1ildkT0bioK+PmyKa6X0gzw46KWuNW1PljbFtQit6v346OocbKPiGl4MsGZLnn/RLC1RSz5/+oJg7OJqwtJODVuSqlLDznVdZ3FcXUSxNLKlzMaG+rKL4Oo/bTOAXcP2lDl3NJoHZDSptovw7vBhV8ps7wz38xEqdKCbHztY2pkyY2ezvp8BmrjaXpc2UAsWvnH01tee2rVxdWZaH7bFtdzHBt1ZQ6duqtVwdQUMGrZlLXhOgzFWWM4sopnF4cawPgxtKXOupxnDfgy38fE/R+Xqs0HDeu0yd7NoydtNcv2fI+fVnARTd8os/MW1vx+XDmpR/xy5BnJgW0igk1qwUSw4HKDxI0pe/WRhDjmoBdtMPzSayO+X9AWUGsissK83vtz1a/kbyrJM7QWHTm3nkw3qIVEhLQpCa1zrfNijy/O8m3/ATi07blLwRf1YHCdJw4a18TGJD4thpeF9WNMrN/7a3W6SuNgjwDTc2rOW4ZiRoDSgcxsrW1meJNgyP25mhX1opBaj7czeUmuyePldMrUghTVgwvx4vgUCeS1PYpsIFanj+Zukj79mtAanek/P1ZMIj8I2Jr/gZBEhVn6ktWNDixIFmEzPfU/h7q7diIh9U6NUI10s+0hu5AGkBQjlzS88VfV2ztIYI/C8q0jAN4trOy1AxFppDtMWDYWA3WsIxmSUZV15l2PlZU1c0wNMpj98TFt5yShgicPsJ6VJF0pcswKEYh+IsBUxYJJozPVqvS5qVXAvG0DE+uanM3fCK45mPxGEi2tz4LBKkOqYrC324YT/toBilNmnxJ3husAhNlOZADIdH4ZOPOw79TKKsJYR4ry2ZC0eABHLq3sTpCQTuIDlG5INcc0OkHJ1QViQNdaEjc6LOOW41ia+AAU/piwYun6qEEqtW1uyxDUHwFHHoBrKqjiu7qjMhAkvY9sb0iQAYEv3v5CiWxm5RukI4DhdAFAwwiqLXuO1TQByR8+oCyCk0a5gq/Gxi9A6kpc96BULkHhJw1o0F4owN/kPpJOIIICIA8zjS99Ya32zuLYA4Imtb9YxADsNvHzeTR0DsGUTk1iW4aosXROiGIDJJDbAmgWiTbBzTHcDAe7EN3QEYPT60Mw3ckNciweYLwWIjcEZzquMHwdYi0mVEpphsgrAbpkNWuLaegBPS2jGHNdWAth7MVhC1OYC/2KAiB7w8sN2Fa2iXaiwmRHgyy+SVGwnJ15DuyRwwIUSlJOFE98Mmy2JdULgWEmCbMs7K8zEhzpdnXQxQKGzWmwmWWB8bbImQOYjpH7eRc3qcoPTegKEXrO6PuXfxxmhqYy7FkB+quKdzpqCdIw9ypBLAKKJpt+kAPzDWgViA0eyOsBUbJ0/6hI7/8XnLQAi8dxMoYAZUVDYBiCF86OcSZuHUgvaBuCO0krBFsJKPxHm6gmEmwBsabXnMq4nNvujdkHIh1o0zWjLAdLTb7Pj1CHVcBF2vtpFYshfl2YQF+BBOHnYVYjUB45VAe7kOlTFD2c98zJw6Z21rA8QyXUosYuQtwTozbA0JcubAVR2iB2F1aYuC66Trg9wOB9a7V81tHha1/+2Aqg7zZ+vKNoDxycA5sJyOz8knh0eiq19LR8AWOrOwjyz1JqHPKW1AG4McMdVeNReynFh+uy0gWNrCfKbBhpDK79khtgQ17YDKDCMvldeMMPSvP63GUB+zYCpVV6z9i7N1zYGyI+22rtPmfGNaysChGYGFGX4zsxFoE0BQuqe9o11z6PUASIfebIlwB11EMdpwEd+1O68Ifi1HUDmIB5HkvwYbx3ZToL87DefYyBYep1+CmDL8PkcDXbn6TXcEKBYPGLx6wT8hgHhqgBnnZfDmeieZ+Jc9Ga4EUB+u4X/oUcnxtebeTEHGGSAYNYPt7kEIU1hTv53L4hXRMGNAULK0FXIsVuNlg1DVLzzA4i4ARZBN70chEkUMqC5/V4nArv+Agx+b2J5/vdKvr+O47fEWA9QnCSF3df11JihDLDFaXkd+WF636/chF0ngKdGJbYBJNdCBN5Cc9zP+VoCeBtEN/xu3oAvAfxNgNhJaAGYex2hodnk1Jky6ms9vsQBDlgwGAFiChB7ASQpwjP8Jqy5GfKv6aOv7IuEfFneBoAl0/htGPVkBiaAxABjrkLaq2mDHuDwlltyK4d/CEAsmmQ/fu0As9ibxP7uiqNwgL/9yyLAXnQ3TAGWqQyQQC9TI8BO2ZgR4iiAlV6F0jbiv1aSIB40PQIcOpR/BQGaAeIl1z7+yXytB4gFFV8nPMMxEBNA7ik6gGXo0Y3qXP4iOIoEcPi9TILgNqqcvEAwCxK8alcrkOAgh2h8pDgsmCHUAmQsMgIchSoABOxVcStrRApjPHoh08+TZYCUbUYBpvkQSRihGxKjnqHf4QztqjZQgCUDSAJtiUeAt2n/M/nnKrmICJDl0FWxwo2ZF+0ChAAwvd6ut8mLRZkOvI15sNYY4Bp3/gmnpGu9eACYUKKWlH6bNIz1W+IWOggvbcr7TWYA8SCr66RiXPZj2vZym3wY6LKi4S7Kla5ELTSHkHOA5At4faUs1E0W+UtNkO5EUg1wtQtRz6yPVEszWJNuMaImwntJAHesDr3mpbfCnpg5D9KXMAfIJEi+ACJA4b7W5wGsJ8NTpu7y6ROG38klBrD4V0z5MQADy9T9p68CwDb1KQOGZ16GiShbju2zPsusDqoZ0XCm6arjsAe8LBc87eQABQd5roxQcBQYPS+GxpW4NcZlPhENBBh0BURURKFKbmMAQvHC5cP6AjzsgWuq7JDgVg4ibjQHihm+vAAm8lr/e7tLv/kMYCeiCQKYVdvhOwv7aFEkwE2vdS+AaobBAOtsw6uqlRlADMB8vRTLfMSjOFUOBEgc5LAtvrNw/wv0BYi4gxRg+/EwTZWdzQimpf61zZBHFOQH8DMOIqwBmKbKBoC7zSOImtgAZX+BHSDiDvKhIa4BmACi+VJ/dXx+CuFZmcxbJSikWH/gY0M7VdYCZAs1DfjgII1UmRfA9SfBvmRznE+VjbtCxuNtis9CFDtYWvuehiGCnD+N78xOrjZLEPFTtD7pIJOShbZSSYSzjvzhoLQz+PjolcavK7c0vA93MH0Bn1x8hcZTY2bnP3108MQGGvrJPS513thRZghHYC/erQi2T7Es4zS7eQ8qB5Y14Iv49iT1KuUDtKCM70sOIgypmRRCBd8pdqFwtWJDH1GMh/TV2al4fll+Q+qlP72xzMhCZvFtgMOCo26nUz7gO4D/YVzmLf+km/1U7P8PfHcy0cuyGsvHalzAvgD/zSje1dC93nXdsBm9evwv6qVVpf6/x+lEUFYn8CA/WSfH/wdhZyrX3LgrUQAAAABJRU5ErkJggg==">
+<section id="formView">
+  <h1>Feedback träning</h1>
+  <p class="sub">Tre snabba frågor. Det tar en halv minut och ger tränaren feedback på hur träningen upplevdes.</p>
+  <div id="qs"></div>
+  <label class="f" for="note">Något du vill säga till tränaren? (valfritt)</label>
+  <textarea id="note" maxlength="400"></textarea>
+  <label class="f" for="name">Ditt namn (valfritt)</label>
+  <input type="text" id="name" autocomplete="given-name" maxlength="40">
+  <p class="err" id="err" role="alert"></p>
+  <button class="go" id="submit" type="button">Skicka feedback</button>
+</section>
+<section id="doneView" hidden>
+  <h1>Tack!</h1>
+  <p class="sub" id="status">Så här ser din feedback ut. Skicka den till tränaren eller i lagchatten.</p>
+  <pre id="out"></pre>
+  <button class="go" id="share" type="button">Skicka till tränaren</button>
+  <button class="alt" id="again" type="button">Fyll i en ny</button>
+</section>
+</main>
+<form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="bot-field"><input name="eff"><input name="fun"><input name="body"><input name="comment"><input name="name"><input name="date">
+</form>
+<script>
+var Q=[
+ {k:"eff",t:"Hur tung var träningen?",cls:"c10",lo:"Nästan vilat",hi:"Helt slut",o:[1,2,3,4,5,6,7,8,9,10].map(function(n){return[String(n),String(n),""]}),fmt:function(v){return v+"/10"},lbl:"Ansträngning"},
+ {k:"fun",t:"Hur kul var den?",cls:"c5",o:[["1","😕","Trist"],["2","😐","Så där"],["3","🙂","Bra"],["4","😄","Kul"],["5","🤩","Toppen"]],fmt:function(v,l){return v+"/5 ("+l+")"},lbl:"Kul"},
+ {k:"body",t:"Hur känns kroppen?",cls:"c4",o:[["pigg","","Pigg"],["okej","","Okej"],["trött","","Trött"],["ont","","Har ont någonstans"]],fmt:function(v,l){return l},lbl:"Kroppen"}
+];
+var qs=document.getElementById("qs");
+Q.forEach(function(q){
+  var fs=document.createElement("fieldset"),lg=document.createElement("legend");
+  lg.textContent=q.t;fs.appendChild(lg);
+  var g=document.createElement("div");g.className="opts "+q.cls;
+  q.o.forEach(function(o){
+    var l=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span");
+    i.type="radio";i.name=q.k;i.value=o[0];i.setAttribute("data-l",o[2]||o[1]);
+    if(o[1]&&o[2]){var e=document.createElement("em");e.textContent=o[1];s.appendChild(e);var sm=document.createElement("small");sm.textContent=o[2];s.appendChild(sm)}
+    else if(o[1]){s.textContent=o[1]}else{s.textContent=o[2]}
+    l.appendChild(i);l.appendChild(s);g.appendChild(l);
+  });
+  fs.appendChild(g);
+  if(q.lo){var d=document.createElement("div");d.className="ends";var a=document.createElement("span"),b=document.createElement("span");a.textContent="1 = "+q.lo;b.textContent="10 = "+q.hi;d.appendChild(a);d.appendChild(b);fs.appendChild(d)}
+  qs.appendChild(fs);
+});
+var nm=document.getElementById("name");
+try{nm.value=localStorage.getItem("tf_name")||""}catch(e){}
+var text="";
+function build(){
+  var d=new Date().toLocaleDateString("sv-SE");
+  var lines=["Träningsfeedback "+d];
+  for(var i=0;i<Q.length;i++){
+    var q=Q[i],c=document.querySelector('input[name="'+q.k+'"]:checked');
+    if(!c)return null;
+    lines.push(q.lbl+": "+q.fmt(c.value,c.getAttribute("data-l")));
+  }
+  var n=document.getElementById("note").value.trim();
+  if(n)lines.push("Kommentar: "+n);
+  var who=nm.value.trim();
+  if(who)lines.push("Från: "+who);
+  return lines.join("\n");
+}
+document.getElementById("submit").addEventListener("click",function(){
+  var t=build(),err=document.getElementById("err");
+  if(!t){err.textContent="Svara på alla tre frågorna först.";return}
+  err.textContent="";text=t;
+  try{localStorage.setItem("tf_name",nm.value.trim())}catch(e){}
+  var btn=document.getElementById("submit");btn.disabled=true;btn.textContent="Skickar...";
+  var p=new URLSearchParams();p.set("form-name","feedback");
+  Q.forEach(function(q){var c=document.querySelector('input[name="'+q.k+'"]:checked');p.set(q.k,q.fmt(c.value,c.getAttribute("data-l")))});
+  p.set("comment",document.getElementById("note").value.trim());
+  p.set("name",nm.value.trim());
+  p.set("date",new Date().toLocaleDateString("sv-SE"));
+  function show(ok){
+    btn.disabled=false;btn.textContent="Skicka feedback";
+    document.getElementById("out").textContent=t;
+    document.getElementById("status").textContent=ok?"Din feedback är skickad till tränaren. Tack!":"Det gick inte att skicka just nu. Skicka texten nedan till tränaren i lagchatten i stället.";
+    document.getElementById("share").hidden=ok;
+    document.getElementById("formView").hidden=true;
+    document.getElementById("doneView").hidden=false;
+    window.scrollTo(0,0);
+  }
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()}).then(function(r){show(r.ok)},function(){show(false)});
+});
+document.getElementById("share").addEventListener("click",function(){
+  var st=document.getElementById("status");
+  function copy(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){st.textContent="Kopierat. Klistra in i lagchatten eller ett meddelande till tränaren."},function(){st.textContent="Markera och kopiera texten nedan, skicka sedan till tränaren."});
+    }else{st.textContent="Markera och kopiera texten nedan, skicka sedan till tränaren."}
+  }
+  if(navigator.share){navigator.share({text:text}).catch(function(e){if(!e||e.name!=="AbortError")copy()})}else{copy()}
+});
+document.getElementById("again").addEventListener("click",function(){
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=radio]"),function(i){i.checked=false});
+  document.getElementById("note").value="";
+  document.getElementById("doneView").hidden=true;
+  document.getElementById("formView").hidden=false;
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
