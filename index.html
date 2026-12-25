@@ -68,9 +68,6 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--fie
   <button class="alt" id="again" type="button">Fyll i en ny</button>
 </section>
 </main>
-<form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input name="bot-field"><input name="eff"><input name="fun"><input name="body"><input name="comment"><input name="name"><input name="date">
-</form>
 <script>
 var Q=[
  {k:"eff",t:"Hur tung var träningen?",cls:"c10",lo:"Nästan vilat",hi:"Helt slut",o:[1,2,3,4,5,6,7,8,9,10].map(function(n){return[String(n),String(n),""]}),fmt:function(v){return v+"/10"},lbl:"Ansträngning"},
@@ -116,11 +113,11 @@ document.getElementById("submit").addEventListener("click",function(){
   err.textContent="";text=t;
   try{localStorage.setItem("tf_name",nm.value.trim())}catch(e){}
   var btn=document.getElementById("submit");btn.disabled=true;btn.textContent="Skickar...";
-  var p=new URLSearchParams();p.set("form-name","feedback");
-  Q.forEach(function(q){var c=document.querySelector('input[name="'+q.k+'"]:checked');p.set(q.k,q.fmt(c.value,c.getAttribute("data-l")))});
-  p.set("comment",document.getElementById("note").value.trim());
-  p.set("name",nm.value.trim());
-  p.set("date",new Date().toLocaleDateString("sv-SE"));
+  var p={access_key:"1e313607-92a3-4c46-ac85-e0717c06e36e",subject:"Feedback träning "+new Date().toLocaleDateString("sv-SE"),from_name:"Feedback träning"};
+  Q.forEach(function(q){var c=document.querySelector('input[name="'+q.k+'"]:checked');p[q.lbl]=q.fmt(c.value,c.getAttribute("data-l"))});
+  p["Kommentar"]=document.getElementById("note").value.trim()||"-";
+  p["Namn"]=nm.value.trim()||"-";
+  p["Datum"]=new Date().toLocaleDateString("sv-SE");
   function show(ok){
     btn.disabled=false;btn.textContent="Skicka feedback";
     document.getElementById("out").textContent=t;
@@ -130,7 +127,7 @@ document.getElementById("submit").addEventListener("click",function(){
     document.getElementById("doneView").hidden=false;
     window.scrollTo(0,0);
   }
-  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()}).then(function(r){show(r.ok)},function(){show(false)});
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(d){show(!!d.success)},function(){show(false)});
 });
 document.getElementById("share").addEventListener("click",function(){
   var st=document.getElementById("status");
